@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Albo Capena</string>
+    <string name="sottotitolo">Albo pretorio del Comune di Capena</string>
+
+    <string name="cerca">Cerca</string>
+    <string name="annulla">Annulla</string>
+    <string name="azzera">Azzera filtri</string>
+    <string name="aggiorna">Aggiorna</string>
+    <string name="tutte">Tutte</string>
+    <string name="titolo_contiene">Titolo contiene…</string>
+    <string name="tipo_pubblicazione">Tipo pubblicazione</string>
+    <string name="pubblicata_dal">Pubblicata dal (gg-mm-aaaa)</string>
+    <string name="pubblicata_al">Pubblicata al (gg-mm-aaaa)</string>
+    <string name="filtro_attivo">Filtro: %1$s</string>
+    <string name="nessun_risultato">Nessuna pubblicazione trovata</string>
+
+    <string name="pubblicazione_n">Pubblicazione n. %1$s</string>
+    <string name="dal_al">Pubblicata dal %1$s al %2$s</string>
+    <string name="mittente">Mittente: %1$s</string>
+    <string name="tipo">Tipo: %1$s</string>
+    <string name="informazioni">Informazioni</string>
+    <string name="periodo_pubblicazione">Periodo di pubblicazione</string>
+    <string name="allegati">Allegati</string>
+    <string name="documento_principale">Documento principale</string>
+    <string name="altro_allegato">Allegato</string>
+    <string name="apertura_allegato">Apertura allegato…</string>
+    <string name="nessuna_app_pdf">Nessuna app disponibile per aprire il documento</string>
+
+    <string name="errore">Errore</string>
+    <string name="errore_caricamento">Errore: %1$s</string>
+    <string name="attendere">Attendere…</string>
+
+    <string name="controlla_aggiornamenti">Controlla aggiornamenti</string>
+    <string name="informazioni_app">Informazioni</string>
+    <string name="info_app">Versione %1$s\n\nDati dall\'albo pretorio online del Comune di Capena.\nAggiornamenti: github.com/%2$s</string>
+    <string name="nuova_versione">Nuova versione disponibile</string>
+    <string name="aggiornamento_messaggio">È disponibile la versione %1$s (installata: %2$s).</string>
+    <string name="scarica_installa">Scarica e installa</string>
+    <string name="piu_tardi">Più tardi</string>
+    <string name="download_in_corso">Download in corso</string>
+    <string name="errore_download">Download non riuscito: %1$s</string>
+    <string name="nessun_aggiornamento">Nessun aggiornamento disponibile</string>
+    <string name="nessuna_release">Nessuna release trovata</string>
+</resources>

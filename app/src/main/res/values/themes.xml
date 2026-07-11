@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AlboCapena" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#00695C</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#CCEDE8</item>
+        <item name="colorOnPrimaryContainer">#00332C</item>
+        <item name="colorSecondary">#546E7A</item>
+        <item name="android:statusBarColor">@color/status_bar</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
