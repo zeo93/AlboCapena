@@ -32,10 +32,12 @@ public class AlboClient {
 
     private final CookieManager cookies = new CookieManager(null, CookiePolicy.ACCEPT_ALL);
     private String sessionPath;
+    private boolean listaAvviata;
 
     /** Apre la sessione e restituisce l'HTML iniziale (contiene anche il menu). */
     public synchronized void init() throws Exception {
         sessionPath = null;
+        listaAvviata = false;
         String html = post(HOME, INIT_BODY, "application/x-www-form-urlencoded");
         Matcher m = Pattern.compile("<meta name=\"jb\" content=\"([^\"]+)\"").matcher(html);
         if (!m.find()) {
@@ -50,14 +52,21 @@ public class AlboClient {
 
     /** Lista completa, pagina 1 (F=MC01). */
     public String listAll() throws Exception {
-        return call("&F=MC01");
+        String html = call("&F=MC01");
+        listaAvviata = true;
+        return html;
     }
 
     /**
      * Ricerca (F=MC03). Tutti i parametri possono essere vuoti.
      * Le date sono in formato ISO (yyyy-MM-dd).
+     * Il server ignora MC03 finché il modulo lista non è stato avviato
+     * con MC01 nella stessa sessione, quindi lo garantisce prima.
      */
     public String search(String oggetto, String tipoId, String dal, String al) throws Exception {
+        if (!listaAvviata) {
+            listAll();
+        }
         return call("&F=MC03&1=&2=&3=" + enc(dal) + "&4=" + enc(al)
                 + "&5=&6=" + enc(oggetto) + "&7=&8=&9=&10=&11=&12=&13=" + enc(tipoId));
     }
