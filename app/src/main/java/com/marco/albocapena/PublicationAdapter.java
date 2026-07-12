@@ -17,28 +17,45 @@ public class PublicationAdapter extends RecyclerView.Adapter<PublicationAdapter.
         void su(Publication p);
     }
 
+    private final List<Publication> naturale = new ArrayList<>();
     private final List<Publication> items = new ArrayList<>();
     private final OnClick onClick;
+    private boolean perImportanza = false;
 
     public PublicationAdapter(OnClick onClick) {
         this.onClick = onClick;
     }
 
     public void imposta(List<Publication> nuove) {
-        items.clear();
+        naturale.clear();
         if (nuove != null) {
-            items.addAll(nuove);
+            naturale.addAll(nuove);
         }
-        notifyDataSetChanged();
+        ricostruisci();
     }
 
     public void aggiungi(List<Publication> nuove) {
         if (nuove == null || nuove.isEmpty()) {
             return;
         }
-        int start = items.size();
-        items.addAll(nuove);
-        notifyItemRangeInserted(start, nuove.size());
+        naturale.addAll(nuove);
+        ricostruisci();
+    }
+
+    /** Ordina per punteggio di importanza invece che per data. */
+    public void setPerImportanza(boolean attivo) {
+        perImportanza = attivo;
+        ricostruisci();
+    }
+
+    private void ricostruisci() {
+        items.clear();
+        items.addAll(naturale);
+        if (perImportanza) {
+            // Sort stabile: a pari punteggio resta l'ordine per data
+            items.sort((a, b) -> Importanza.punteggio(b) - Importanza.punteggio(a));
+        }
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -54,6 +71,21 @@ public class PublicationAdapter extends RecyclerView.Adapter<PublicationAdapter.
         Publication p = items.get(position);
         h.numero.setText(h.itemView.getContext()
                 .getString(R.string.pubblicazione_n, p.numero));
+        switch (Importanza.livello(p)) {
+            case Importanza.ALTA:
+                h.importanza.setText(R.string.importanza_alta);
+                h.importanza.setTextColor(0xFFD32F2F);
+                h.importanza.setVisibility(View.VISIBLE);
+                break;
+            case Importanza.MEDIA:
+                h.importanza.setText(R.string.importanza_media);
+                h.importanza.setTextColor(0xFFF57F17);
+                h.importanza.setVisibility(View.VISIBLE);
+                break;
+            default:
+                h.importanza.setVisibility(View.GONE);
+                break;
+        }
         h.titolo.setText(p.titolo);
         h.tipo.setText(p.tipo);
         h.mittente.setText(p.mittente);
@@ -75,6 +107,7 @@ public class PublicationAdapter extends RecyclerView.Adapter<PublicationAdapter.
 
     static class Holder extends RecyclerView.ViewHolder {
         final TextView numero;
+        final TextView importanza;
         final TextView titolo;
         final TextView tipo;
         final TextView mittente;
@@ -83,6 +116,7 @@ public class PublicationAdapter extends RecyclerView.Adapter<PublicationAdapter.
         Holder(View v) {
             super(v);
             numero = v.findViewById(R.id.numero);
+            importanza = v.findViewById(R.id.importanza);
             titolo = v.findViewById(R.id.titolo);
             tipo = v.findViewById(R.id.tipo);
             mittente = v.findViewById(R.id.mittente);

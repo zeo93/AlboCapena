@@ -9,6 +9,11 @@ App Android per consultare l'**albo pretorio online del Comune di Capena (RM)**.
 - **Ricerca** per titolo, tipo e intervallo di date di pubblicazione
 - **Dettaglio** pubblicazione: mittente, tipo, numero atto, registro generale, periodo di pubblicazione
 - **Allegati PDF** apribili direttamente dall'app
+- **Notifiche**: controllo in background due volte al giorno con avviso per le nuove
+  pubblicazioni, filtrabile per tipo dalla schermata Notifiche
+- **Importanza**: ogni pubblicazione riceve un punteggio (peso del tipo + parole chiave
+  nel titolo: divieti, chiusure, concorsi, contributi, ...) con badge Alta/Media sulle
+  card e ordinamento opzionale per importanza
 - **Aggiornamenti in-app**: l'app controlla le release di questo repository e propone il download della nuova versione
 
 ## Fonte dati

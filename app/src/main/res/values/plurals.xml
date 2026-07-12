@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="notifica_titolo">
+        <item quantity="one">%d nuova pubblicazione all\'albo di Capena</item>
+        <item quantity="other">%d nuove pubblicazioni all\'albo di Capena</item>
+    </plurals>
+</resources>

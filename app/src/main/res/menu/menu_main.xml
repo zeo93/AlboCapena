@@ -14,6 +14,17 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/action_sort"
+        android:title="@string/ordina_importanza"
+        android:checkable="true"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_notifiche"
+        android:title="@string/notifiche"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_update"
         android:title="@string/controlla_aggiornamenti"
         app:showAsAction="never" />

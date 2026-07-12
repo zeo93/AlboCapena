@@ -31,6 +31,18 @@
     <string name="errore_caricamento">Errore: %1$s</string>
     <string name="attendere">Attendere…</string>
 
+    <string name="ordina_importanza">Ordina per importanza</string>
+    <string name="importanza_alta">● Alta</string>
+    <string name="importanza_media">● Media</string>
+
+    <string name="notifiche">Notifiche</string>
+    <string name="notifiche_nuove">Notifiche nuove pubblicazioni</string>
+    <string name="notifiche_descrizione">L\'app controlla l\'albo due volte al giorno e ti avvisa quando compaiono nuove pubblicazioni dei tipi selezionati, con le più importanti in testa.</string>
+    <string name="tipi_da_notificare">Tipi da notificare</string>
+    <string name="tipi_non_disponibili">Tipi non disponibili: apri prima l\'elenco delle pubblicazioni con la connessione attiva.</string>
+    <string name="canale_notifiche">Nuove pubblicazioni</string>
+    <string name="canale_notifiche_desc">Avvisi per le nuove pubblicazioni all\'albo pretorio</string>
+
     <string name="controlla_aggiornamenti">Controlla aggiornamenti</string>
     <string name="informazioni_app">Informazioni</string>
     <string name="info_app">Versione %1$s\n\nDati dall\'albo pretorio online del Comune di Capena.\nAggiornamenti: github.com/%2$s</string>

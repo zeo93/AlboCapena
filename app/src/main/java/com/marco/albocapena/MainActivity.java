@@ -84,6 +84,9 @@ public class MainActivity extends AppCompatActivity {
 
         caricaPagina(1, true);
         UpdateChecker.checkOnStartup(this);
+        if (Prefs.notificheAttive(this)) {
+            AlboWorker.pianifica(this);
+        }
     }
 
     @Override
@@ -100,6 +103,14 @@ public class MainActivity extends AppCompatActivity {
             return true;
         } else if (id == R.id.action_refresh) {
             caricaPagina(1, true);
+            return true;
+        } else if (id == R.id.action_sort) {
+            boolean attivo = !item.isChecked();
+            item.setChecked(attivo);
+            adapter.setPerImportanza(attivo);
+            return true;
+        } else if (id == R.id.action_notifiche) {
+            startActivity(new Intent(this, SettingsActivity.class));
             return true;
         } else if (id == R.id.action_update) {
             controllaAggiornamenti();
@@ -139,6 +150,14 @@ public class MainActivity extends AppCompatActivity {
                 tipi.clear();
                 tipi.addAll(tipiServer);
                 costruisciChips();
+            }
+            // Con la lista completa in mano, memorizza l'ultima pubblicazione
+            // vista: il controllo in background notificherà solo le successive
+            if (pag == 1 && !append && ricercaTitolo.isEmpty() && tipo.isEmpty()
+                    && ricercaDal.isEmpty() && ricercaAl.isEmpty()
+                    && pubblicazioni != null && !pubblicazioni.isEmpty()) {
+                int[] massimo = AlboNovita.massimo(pubblicazioni);
+                Prefs.setUltimoVisto(this, massimo[0], massimo[1]);
             }
             aggiornaEtichettaFiltro();
             aggiornaVuoto();
